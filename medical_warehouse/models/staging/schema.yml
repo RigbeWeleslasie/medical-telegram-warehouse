@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_telegram_messages
+    description: Cleaned and standardized Telegram messages from the raw data lake, one row per message.
+    columns:
+      - name: message_id
+        description: Per-channel message identifier as assigned by Telegram.
+        tests:
+          - not_null
+      - name: channel_name
+        description: Telegram channel username the message was posted in.
+        tests:
+          - not_null
+      - name: message_date
+        description: UTC timestamp the message was posted.
+      - name: message_text
+        description: Raw message text content, trimmed of whitespace.
+      - name: view_count
+        description: Number of times the message was viewed.
+        tests:
+          - not_null
+      - name: forward_count
+        description: Number of times the message was forwarded.
+        tests:
+          - not_null
+      - name: has_media
+        description: Whether Telegram reported any media attached to the message.
+      - name: image_path
+        description: Local filesystem path to the downloaded image, if any.
+      - name: has_image
+        description: Calculated flag, true when an image was downloaded for this message.
+      - name: message_length
+        description: Calculated character length of message_text.
