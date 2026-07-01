@@ -21,3 +21,13 @@ models:
       +materialized: view
     marts:
       +materialized: table
+
+seeds:
+  medical_warehouse:
+    yolo_detections:
+      +column_types:
+        message_id: text
+        channel_name: text
+        detected_class: text
+        confidence_score: float
+        image_category: text
